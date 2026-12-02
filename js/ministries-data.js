@@ -90,7 +90,7 @@ const MINISTRY_CATEGORIES = [
     blurb: 'Ways to serve during the Divine Liturgy and other services.',
     ministries: [
       {
-        name: 'Greeters / Ushers',
+        name: 'Ushers',
         summary: 'Welcome and seat worshipers on Sunday mornings, ages 16+.',
         description: "For each service at the Church, the Usher's main job is to make people feel welcome, control the flow, and assist Father to ensure smooth Liturgy as well as creating an orderly environment for worship. Ushers serve every 6-8 weeks except for Holy Week which can be up to 4 times. Services are usually Sunday and Saturday but can be any day of the week depending on the Liturgical Calendar.",
         // image: 'images/ministries/greeters.jpg',
