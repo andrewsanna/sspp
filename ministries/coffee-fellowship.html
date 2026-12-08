@@ -67,37 +67,67 @@
 
     /* ---- Upcoming Sundays ---- */
     .cf-muted { font-size: 0.95rem; color: var(--mt); margin: 0.35rem 0 1.5rem; }
-    .cf-sundays {
-      list-style: none; margin: 0; padding: 0;
+    /* Compact table in a white card */
+    .cf-table-card {
+      max-width: 760px;
+      margin: 0 auto;
       background: #fff;
       border: 1px solid var(--brd);
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
-    .cf-sunday {
-      display: flex; align-items: center; gap: 1.1rem;
-      padding: 0.9rem 1.25rem;
-      border-top: 1px solid var(--brd);
-    }
-    .cf-sunday:first-child { border-top: none; }
-    .cf-date {
-      flex: 0 0 52px;
-      text-align: center;
-      line-height: 1.1;
+    .cf-table { width: 100%; border-collapse: collapse; }
+    .cf-table thead th {
+      text-align: left;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--gold-text);
+      padding: 0.7rem 0.9rem 0.55rem;
+      border-bottom: 1px solid var(--gold);
+      white-space: nowrap;
     }
-    .cf-date-month { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .cf-date-day { display: block; font-family: var(--font-heading); font-size: 1.55rem; color: var(--gold-deep); }
-    .cf-sunday-main { flex: 1; min-width: 0; }
-    .cf-host { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.1rem; color: var(--navy-deep); margin: 0; }
-    .cf-occasion { font-size: 0.88rem; font-style: italic; color: var(--mt); margin: 0.15rem 0 0; }
-    .cf-open { font-size: 0.95rem; font-weight: 700; color: var(--gold-text); margin: 0; }
-    .cf-none { font-size: 0.95rem; color: var(--mt); margin: 0; }
-    .cf-day { font-size: 0.95rem; color: var(--tx); margin: 0; }
-    .cf-team { font-size: 0.8rem; color: var(--mt); margin: 0.2rem 0 0; }
-    .cf-sunday .text-link { font-size: 0.88rem; white-space: nowrap; }
-    .cf-sunday.is-none .cf-date { opacity: 0.55; }
-    .cf-note { font-size: 0.92rem; color: var(--mt); margin: 1rem 0 0; }
+    /* Title and note line up with the table */
+    .cf-schedule-head { max-width: 760px; margin: 0 auto; }
+    .cf-table td,
+    .cf-table tbody th {
+      text-align: left;
+      padding: 0.6rem 0.9rem;
+      border-top: 1px solid var(--brd);
+      vertical-align: middle;
+    }
+    .cf-table tbody tr:first-child > * { border-top: none; }
+    .cf-table tbody tr:nth-child(even) > * { background: var(--cream); }
+    .cf-date { font-size: 0.85rem; font-weight: 700; color: var(--navy); white-space: nowrap; width: 1%; }
+    .cf-host { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.05rem; color: var(--navy-deep); }
+    .cf-occasion { display: block; font-size: 0.8rem; font-style: italic; color: var(--mt); margin-top: 0.1rem; }
+    /* Status and team pills */
+    .cf-pill {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 600; line-height: 1.3;
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .cf-pill--open { background: var(--gold-lt); border: 1px solid var(--gold); color: var(--gold-text); }
+    .cf-pill--open:hover, .cf-pill--open:focus-visible { background: var(--gold); color: var(--navy-deep); }
+    .cf-pill--none { background: var(--brd); border: 1px solid var(--brd); color: var(--mt); }
+    .cf-pill--team { position: relative; background: #fff; border: 1px solid var(--navy); color: var(--navy); cursor: default; }
+    /* Members tooltip (also in the title attribute) */
+    .cf-pill--team[data-members]:hover::after,
+    .cf-pill--team[data-members]:focus-visible::after {
+      content: attr(data-members);
+      position: absolute; right: 0; bottom: calc(100% + 6px);
+      z-index: 5;
+      width: max-content; max-width: 220px;
+      white-space: normal;
+      background: var(--navy-deep); color: #fff;
+      font-weight: 500; font-size: 0.75rem; line-height: 1.4;
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.55rem;
+      box-shadow: var(--shadow-card);
+    }
+    .cf-team-cell { width: 1%; white-space: nowrap; }
+    .cf-note { font-size: 0.92rem; color: var(--mt); max-width: 760px; margin: 1rem auto 0; }
     .cf-schedule-cta { display: flex; justify-content: center; margin-top: 1.75rem; }
 
     /* ---- Support teams ---- */
@@ -155,8 +185,24 @@
     @media (max-width: 600px) {
       .cf-wrap { padding: 0 1.25rem; }
       .cf-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cf-sunday { flex-wrap: wrap; padding: 0.85rem 1rem; gap: 0.5rem 0.9rem; }
-      .cf-sunday .text-link { margin-left: calc(52px + 0.9rem); }
+      /* Schedule: each row stacks (date left; host or status right; team pill under it) */
+      .cf-table thead { display: none; }
+      .cf-table, .cf-table tbody { display: block; }
+      .cf-table tr {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas: "date host" ". team";
+        column-gap: 0.9rem;
+        padding: 0.6rem 0.9rem;
+        border-top: 1px solid var(--brd);
+      }
+      .cf-table tbody tr:first-child { border-top: none; }
+      .cf-table tbody tr:nth-child(even) { background: var(--cream); }
+      .cf-table td, .cf-table tbody th { display: block; padding: 0; border: none; background: none !important; width: auto; }
+      .cf-table .cf-date { grid-area: date; padding-top: 0.15rem; }
+      .cf-table td.cf-host-cell { grid-area: host; text-align: right; }
+      .cf-table td.cf-team-cell { grid-area: team; text-align: right; margin-top: 0.3rem; }
+      .cf-table td.cf-team-cell:empty { display: none; }
     }
   </style>
 </head>
@@ -196,9 +242,18 @@
   <!-- UPCOMING SUNDAYS (built from the hosting calendar; see js/coffee-fellowship-data.js) -->
   <div class="section section--alt" id="schedule">
     <div class="cf-wrap">
-      <h2 class="section-title">Upcoming Sundays</h2>
-      <p class="cf-muted">See who's hosting, and find an open Sunday to host.</p>
-      <ul class="cf-sundays" id="cfSundays" aria-live="polite"></ul>
+      <div class="cf-schedule-head">
+        <h2 class="section-title">Upcoming Sundays</h2>
+        <p class="cf-muted">See who's hosting, and find an open Sunday to host.</p>
+      </div>
+      <div class="cf-table-card">
+        <table class="cf-table">
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Host</th><th scope="col">Support team</th></tr>
+          </thead>
+          <tbody id="cfSundays" aria-live="polite"></tbody>
+        </table>
+      </div>
       <p class="cf-note" id="cfScheduleNote" hidden>Our hosting schedule will appear here soon. <a class="text-link" data-mailto="Hosting Coffee Fellowship" href="mailto:fellowship@ssppglenview.org?subject=Hosting%20Coffee%20Fellowship">Email Carolyn to check a date</a></p>
     </div>
   </div>
@@ -330,28 +385,32 @@
         return COFFEE_TEAMS[count % COFFEE_TEAMS.length];
       }
 
-      function dateBlock(d) {
-        return `<span class="cf-date" aria-hidden="true"><span class="cf-date-month">${d.toLocaleDateString('en-US', { month: 'short' })}</span><span class="cf-date-day">${d.getDate()}</span></span>`;
+      const shortDate = (d) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+      // Team pill; hovering or focusing it shows the members
+      function teamPill(team) {
+        const named = team.members.filter((n) => n && n !== 'TBD').map(shortName);
+        const members = named.length ? named.join(', ') : 'Members to be announced';
+        return `<span class="cf-pill cf-pill--team" tabindex="0" title="${esc(members)}" data-members="${esc(members)}">${esc(team.name)}</span>`;
       }
 
       function renderSchedule(bySunday) {
-        const list = document.getElementById('cfSundays');
-        list.innerHTML = sundays.map((d) => {
-          const label = `<span class="sr-only">${esc(longDate(d))}: </span>`;
+        const rows = document.getElementById('cfSundays');
+        rows.innerHTML = sundays.map((d) => {
+          const date = `<th scope="row" class="cf-date"><span aria-hidden="true">${esc(shortDate(d))}</span><span class="sr-only">${esc(longDate(d))}</span></th>`;
           if (!bySunday) {
-            return `<li class="cf-sunday">${dateBlock(d)}<div class="cf-sunday-main"><p class="cf-day">${esc(longDate(d))}</p></div></li>`;
+            return `<tr>${date}<td class="cf-host-cell"></td><td class="cf-team-cell"></td></tr>`;
           }
           const e = bySunday[iso(d)];
-          const team = teamFor(d, bySunday);
-          const teamLine = team && !(e && e.none) ? `<p class="cf-team">Support: ${esc(team.name)}</p>` : '';
           if (e && e.none) {
-            return `<li class="cf-sunday is-none">${dateBlock(d)}<div class="cf-sunday-main"><p class="cf-none">${label}No coffee hour</p>${e.note ? `<p class="cf-occasion">${esc(e.note)}</p>` : ''}</div></li>`;
+            return `<tr>${date}<td class="cf-host-cell"><span class="cf-pill cf-pill--none">No coffee hour</span>${e.note ? `<span class="cf-occasion">${esc(e.note)}</span>` : ''}</td><td class="cf-team-cell"></td></tr>`;
           }
+          const team = teamFor(d, bySunday);
+          const teamCell = `<td class="cf-team-cell">${team ? teamPill(team) : ''}</td>`;
           if (e) {
-            return `<li class="cf-sunday">${dateBlock(d)}<div class="cf-sunday-main"><p class="cf-host">${label}Hosted by ${esc(e.host)}</p>${e.occasion ? `<p class="cf-occasion">${esc(e.occasion)}</p>` : ''}${teamLine}</div></li>`;
+            return `<tr>${date}<td class="cf-host-cell"><span class="cf-host">${esc(e.host)}</span>${e.occasion ? `<span class="cf-occasion">${esc(e.occasion)}</span>` : ''}</td>${teamCell}</tr>`;
           }
-          return `<li class="cf-sunday">${dateBlock(d)}<div class="cf-sunday-main"><p class="cf-open">${label}Available</p>${teamLine}</div>
-            <a class="text-link" href="${mailto('Hosting Coffee Fellowship on ' + longDate(d))}">Host this Sunday</a></li>`;
+          return `<tr>${date}<td class="cf-host-cell"><a class="cf-pill cf-pill--open" href="${mailto('Hosting Coffee Fellowship on ' + longDate(d))}">Available · Host this Sunday</a></td>${teamCell}</tr>`;
         }).join('');
         document.getElementById('cfScheduleNote').hidden = !!bySunday;
       }
