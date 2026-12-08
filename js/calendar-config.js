@@ -55,8 +55,8 @@ const CALENDARS = [
 
   // Ministries
   { id: 'c_962b9u9452vmm537i8l6aisk1k@group.calendar.google.com', category: 'adult_activities', featured: false, tags: ['dynamis', 'occ', 'fellowship'] },
-  // TBD: Coffee Fellowship hosting calendar ID
-  { id: 'TBD', category: 'adult_activities', featured: false, tags: ['coffee_hosts'], hidden: true },
+  // Coffee Fellowship hosting schedule (read only by ministries/coffee-fellowship.html)
+  { id: 'c_2tkp0i4kthh8r569de0vjkg4bc@group.calendar.google.com', category: 'adult_activities', featured: false, tags: ['coffee_hosts'], hidden: true },
   { id: 'c_g2lupm9c0g12huf56har6ilvjc@group.calendar.google.com', category: 'ministries', featured: false, tags: ['parish_council'] },
   { id: 'c_ufkvhgf9rm44887ikj35qehohc@group.calendar.google.com', category: 'ministries', featured: false, tags: ['stewardship'] },
   { id: 'c_mliorq9384otdplop55be7nsfs@group.calendar.google.com', category: 'ministries', featured: false, tags: ['welcome_committee'] },
