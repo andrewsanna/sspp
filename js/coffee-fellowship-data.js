@@ -2,16 +2,24 @@
 // Coffee Fellowship (ministries/coffee-fellowship.html)
 //
 // HOSTING SCHEDULE: comes from the Coffee Fellowship hosting Google Calendar
-// (see js/calendar-config.js, tag 'coffee_hosts'). How Carolyn fills it in:
-//   - Hosted Sunday: add an event on that Sunday titled with the host's name,
-//     e.g. "Maria Kallas" or "The Papadopoulos Family". Optional: put the
-//     occasion on the FIRST line of the event description, e.g.
-//     "In honor of our 50th anniversary".
-//   - No coffee hour that Sunday (e.g. Pascha, Greek Fest weekend): add an
-//     event titled "No coffee hour" (any capitalization).
+// (see js/calendar-config.js, tag 'coffee_hosts'). The page shows only the
+// date, the host's name, and what they're celebrating; nothing else in the
+// event (emails, phone numbers, links, notes) is shown. How Carolyn fills it in:
+//   - Hosted Sunday: an event on that Sunday with the host in the event
+//     DESCRIPTION, e.g. "Host: Maria Kallas" (or "Hosted by …", "Name: …",
+//     or just the name on the first line). If the description has no name,
+//     the event title is used instead (unless it's generic, like "Coffee Hour").
+//   - Celebration (optional): a line in the description such as
+//     "In honor of our 50th anniversary", "In memory of …", "Celebrating …",
+//     or "Occasion: …"; a line mentioning an anniversary, birthday, name day,
+//     etc. also counts.
+//   - No coffee hour that Sunday (e.g. Pascha, Greek Fest weekend): an event
+//     titled "No coffee hour" (any capitalization).
 //   - Any Sunday with no event shows as Available.
 // The page always shows names as first name + last initial ("Maria Kallas"
-// shows as "Maria K."), whatever is typed in the calendar.
+// shows as "Maria K."), whatever is typed in the calendar; family names
+// ("The Papadopoulos Family") show as typed. An event with no readable
+// name shows as "Reserved".
 // ============================================
 
 // Support teams help each Sunday's host. Names are always written as

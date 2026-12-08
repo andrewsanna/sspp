@@ -327,20 +327,48 @@
         }
       }
 
-      // "Maria Kallas" -> "Maria K."; already-short names ("Maria K.", "Philoptochos") stay as they are.
+      // "Maria Kallas" -> "Maria K."; already-short names ("Maria K.", "Philoptochos")
+      // and family names ("The Papadopoulos Family") stay as they are.
       function shortName(name) {
         const words = name.trim().split(/\s+/);
-        if (words.length < 2) return name.trim();
+        if (words.length < 2 || /^famil(y|ies)$/i.test(words[words.length - 1])) return name.trim();
         const last = words[words.length - 1];
         if (/^[A-Z]\.?$/i.test(last)) return words.join(' ');
         return words.slice(0, -1).concat(last.charAt(0).toUpperCase() + '.').join(' ');
       }
-      // First line of the event description, without any HTML Google adds
-      function firstLine(desc) {
-        if (!desc) return '';
-        const text = desc.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div)>/gi, '\n').replace(/<[^>]+>/g, '');
+      // Lines of the event description, without any HTML Google adds
+      function descLines(desc) {
+        if (!desc) return [];
+        const text = desc.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<[^>]+>/g, '');
         const d = document.createElement('textarea'); d.innerHTML = text;
-        return (d.value.split('\n').map((s) => s.trim()).find(Boolean)) || '';
+        return d.value.split('\n').map((s) => s.trim()).filter(Boolean);
+      }
+
+      // From an event, pull only the host's name and what they're celebrating
+      // (never emails, phone numbers, links, or other notes).
+      const CONTACT = /@|https?:\/\/|www\.|\d{3}[\s.)-]*\d{3}[\s.-]*\d{4}/i;
+      const NAME_LABEL = /^(?:hosted by|hosts?|name|family|sponsored by)\s*[:\-–—]?\s*(.+)$/i;
+      const OCCASION_LABEL = /^(?:occasion|reason)\s*[:\-–—]\s*(.+)$/i;
+      const CELEBRATING = /^(?:celebrat\w*|in hono\w* of|in memory of)\b\s*[:\-–—]?\s*(.*)$/i;
+      const OCCASION_WORDS = /anniversary|birthday|name ?day|baptism|graduat|wedding|memorial|retirement|in hono\w* of|in memory of|celebrat/i;
+      const GENERIC_TITLE = /coffee|fellowship|hour|^host(ing)?$/i;
+      function readHost(raw) {
+        let name = '', occasion = '';
+        for (const line of descLines(raw.description)) {
+          if (CONTACT.test(line)) continue;
+          let m;
+          if (!occasion && (m = line.match(OCCASION_LABEL))) { occasion = m[1].trim(); continue; }
+          if (!occasion && (m = line.match(CELEBRATING))) {
+            occasion = /^celebrat/i.test(line) ? ('Celebrating ' + m[1]).trim().replace(/\s+/g, ' ') : line;
+            continue;
+          }
+          if (!name && (m = line.match(NAME_LABEL))) { name = m[1].trim(); continue; }
+          if (!occasion && OCCASION_WORDS.test(line)) { occasion = line; continue; }
+          if (!name && !/:/.test(line)) name = line;   // first plain line; skip other "Label: …" notes
+        }
+        const title = (raw.summary || '').trim();
+        if (!name && title && !GENERIC_TITLE.test(title)) name = title;
+        return { name: name ? shortName(name) : '', occasion };
       }
 
       // The next 12 Sundays (today counts if it's Sunday)
@@ -367,10 +395,12 @@
           const start = parseGoogleDate(raw.start && (raw.start.dateTime || raw.start.date), allDay);
           if (!start || start.getDay() !== 0) return;   // Sundays only
           const title = (raw.summary || '').trim();
-          if (!title) return;
           const key = iso(start);
-          if (/^no coffee hour/i.test(title)) bySunday[key] = { none: true, note: firstLine(raw.description) };
-          else if (!bySunday[key]) bySunday[key] = { host: shortName(title), occasion: firstLine(raw.description) };
+          if (/^no coffee hour/i.test(title)) { bySunday[key] = { none: true }; return; }
+          if (bySunday[key]) return;
+          // An event with no name we can read still books the Sunday
+          const host = readHost(raw);
+          bySunday[key] = { host: host.name || 'Reserved', occasion: host.occasion };
         });
         return bySunday;
       }
@@ -403,7 +433,7 @@
           }
           const e = bySunday[iso(d)];
           if (e && e.none) {
-            return `<tr>${date}<td class="cf-host-cell"><span class="cf-pill cf-pill--none">No coffee hour</span>${e.note ? `<span class="cf-occasion">${esc(e.note)}</span>` : ''}</td><td class="cf-team-cell"></td></tr>`;
+            return `<tr>${date}<td class="cf-host-cell"><span class="cf-pill cf-pill--none">No coffee hour</span></td><td class="cf-team-cell"></td></tr>`;
           }
           const team = teamFor(d, bySunday);
           const teamCell = `<td class="cf-team-cell">${team ? teamPill(team) : ''}</td>`;
