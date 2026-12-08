@@ -137,7 +137,7 @@ async function fetchUpcomingDaysEvents(days) {
   const timeMax = new Date();
   timeMax.setDate(timeMax.getDate() + days);
 
-  const nonFeaturedCalendars = CALENDARS.filter(c => !c.featured);
+  const nonFeaturedCalendars = CALENDARS.filter(c => !c.featured && !c.hidden);
 
   const results = await Promise.allSettled(
     nonFeaturedCalendars.map(cal =>
@@ -224,7 +224,7 @@ function renderDayGroupedList(containerId, events) {
 // Fetch
 // ============================================
 async function fetchHomeFeaturedEvents() {
-  const featuredCalendar = CALENDARS.find(c => c.featured);
+  const featuredCalendar = CALENDARS.find(c => c.featured && !c.hidden);
   if (!featuredCalendar) return [];
 
   const timeMin = new Date();

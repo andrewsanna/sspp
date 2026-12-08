@@ -44,12 +44,14 @@ function normalizeEvent(raw) {
 }
 
 function getRelevantCalendars() {
+  // Hidden calendars (calendar-config.js) never feed "upcoming events"
+  const visible = CALENDARS.filter((c) => !c.hidden);
   if (typeof MINISTRY_CALENDAR_TAG !== 'undefined') {
     const tags = [].concat(MINISTRY_CALENDAR_TAG);
-    return CALENDARS.filter((c) => c.tags?.some((t) => tags.includes(t)));
+    return visible.filter((c) => c.tags?.some((t) => tags.includes(t)));
   }
   if (typeof MINISTRY_CALENDAR_CATEGORY !== 'undefined') {
-    return CALENDARS.filter((c) => c.category === MINISTRY_CALENDAR_CATEGORY);
+    return visible.filter((c) => c.category === MINISTRY_CALENDAR_CATEGORY);
   }
   return [];
 }

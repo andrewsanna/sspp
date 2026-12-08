@@ -43,7 +43,8 @@
     <!-- FEATURED SERVE BAND: COFFEE FELLOWSHIP HOSTING
        An ongoing weekly need anyone can fill (unlike most ministries,
        which have a set roster), so it sits above the directory instead
-       of only as a card inside it. Opens the shared sign-up modal. -->
+       of only as a card inside it. Links to the Coffee Fellowship page's
+       hosting schedule. -->
   <div class="serve-band-wrap">
     <section class="serve-band" id="host-coffee">
       <i class="ti ti-coffee serve-band__icon" aria-hidden="true"></i>
@@ -51,7 +52,7 @@
         <h3>Host Coffee Fellowship</h3>
         <p>Gather your family, friends, or ministry to prepare and serve fellowship after Divine Liturgy.</p>
       </div>
-      <button type="button" class="btn btn-navy" data-modal="coffee-host">Sign up to host</button>
+      <a class="btn btn-navy" href="ministries/coffee-fellowship.html#schedule">See open Sundays</a>
     </section>
   </div>
 
@@ -144,9 +145,6 @@
           <a href="#" id="ministryModalFullPageLink" class="ministry-modal-fullpage-link" style="display:none;">
             <span id="ministryModalFullPageText">Learn more</span> <i class="ti ti-arrow-right" aria-hidden="true"></i>
           </a>
-          <button type="button" id="ministryModalSignup" class="btn btn-navy ministry-modal-signup" style="display:none;">
-            Sign up to host
-          </button>
           <a href="#" id="ministryModalCalLink" class="ministry-modal-cal-link" style="display:none;">
             View Calendar <i class="ti ti-calendar" aria-hidden="true"></i>
           </a>
@@ -155,13 +153,9 @@
     </div>
   </div>
 
-  {% include coffee-host-modal.html %}
-
   <script src="js/main.js"></script>
   <script src="js/modal-a11y.js"></script>
   <script src="js/ministries-data.js"></script>
   <script src="js/get-involved.js"></script>
-  <script src="js/coffee-host-data.js"></script>
-  <script src="js/coffee-host.js"></script>
 </body>
 </html>
