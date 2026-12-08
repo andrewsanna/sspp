@@ -139,14 +139,16 @@ async function initCalendarPage() {
     return;
   }
 
-  const unconfigured = CALENDARS.filter((c) => c.id.startsWith('YOUR_'));
+  // Hidden calendars (e.g. the Coffee Fellowship hosting schedule) stay off this page
+  const visibleCalendars = CALENDARS.filter((c) => !c.hidden);
+  const unconfigured = visibleCalendars.filter((c) => c.id.startsWith('YOUR_'));
   if (unconfigured.length > 0) {
     renderSetupNotice(`Missing calendar ID for: ${unconfigured.map((c) => CATEGORY_LABELS[c.category]).join(', ')}`);
     return;
   }
 
   try {
-    const results = await Promise.all(CALENDARS.map(fetchCalendar));
+    const results = await Promise.all(visibleCalendars.map(fetchCalendar));
     allEvents = results.flat();
   
     renderFeaturedEvent();

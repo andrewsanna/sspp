@@ -1,0 +1,398 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Fellowship | Saints Peter &amp; Paul</title>
+  <meta name="description" content="Coffee Fellowship after Divine Liturgy at Saints Peter & Paul Greek Orthodox Church: see who's hosting, find an open Sunday to host, and join a support team." />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=GFS+Didot&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/get-involved.css" />
+  <link rel="stylesheet" href="../css/ministry-page.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css" />
+  <style>
+    /* Remove the .cf-tbd highlight before launch: set background: none */
+    .cf-tbd {
+      background: #FFF3C4;
+      padding: 0 0.25em;
+      border-radius: 3px;
+    }
+
+    /* ---- Shared with Church School ---- */
+    .cs-hero-cta { margin-top: 1.5rem; }
+    .cs-intro {
+      font-size: 0.92rem; line-height: 1.7; color: var(--tx);
+      max-width: 640px; margin: 0.5rem 0 1.75rem;
+    }
+    .cs-label {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--gold-text);
+    }
+
+    .cf-wrap { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+    #schedule, #teams, #saints { scroll-margin-top: 64px; }
+
+    /* ---- Hero buttons ---- */
+    .cf-hero-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+    }
+
+    /* ---- Intro: text left, photo right ---- */
+    .cf-intro {
+      display: grid;
+      grid-template-columns: 58% 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .cf-intro-text p { font-size: 1rem; line-height: 1.75; color: var(--tx); margin: 0; }
+    .cf-photo {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--gold-lt);
+    }
+    .cf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Shown until the photo is uploaded (the <img> removes itself if missing) */
+    .cf-photo-placeholder {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; color: var(--mt);
+    }
+
+    /* ---- Upcoming Sundays ---- */
+    .cf-muted { font-size: 0.95rem; color: var(--mt); margin: 0.35rem 0 1.5rem; }
+    .cf-sundays {
+      list-style: none; margin: 0; padding: 0;
+      background: #fff;
+      border: 1px solid var(--brd);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .cf-sunday {
+      display: flex; align-items: center; gap: 1.1rem;
+      padding: 0.9rem 1.25rem;
+      border-top: 1px solid var(--brd);
+    }
+    .cf-sunday:first-child { border-top: none; }
+    .cf-date {
+      flex: 0 0 52px;
+      text-align: center;
+      line-height: 1.1;
+      color: var(--gold-text);
+    }
+    .cf-date-month { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cf-date-day { display: block; font-family: var(--font-heading); font-size: 1.55rem; color: var(--gold-deep); }
+    .cf-sunday-main { flex: 1; min-width: 0; }
+    .cf-host { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.1rem; color: var(--navy-deep); margin: 0; }
+    .cf-occasion { font-size: 0.88rem; font-style: italic; color: var(--mt); margin: 0.15rem 0 0; }
+    .cf-open { font-size: 0.95rem; font-weight: 700; color: var(--gold-text); margin: 0; }
+    .cf-none { font-size: 0.95rem; color: var(--mt); margin: 0; }
+    .cf-day { font-size: 0.95rem; color: var(--tx); margin: 0; }
+    .cf-team { font-size: 0.8rem; color: var(--mt); margin: 0.2rem 0 0; }
+    .cf-sunday .text-link { font-size: 0.88rem; white-space: nowrap; }
+    .cf-sunday.is-none .cf-date { opacity: 0.55; }
+    .cf-note { font-size: 0.92rem; color: var(--mt); margin: 1rem 0 0; }
+    .cf-schedule-cta { display: flex; justify-content: center; margin-top: 1.75rem; }
+
+    /* ---- Support teams ---- */
+    .cf-teams {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .cf-team-card {
+      background: #fff;
+      border: 1px solid var(--brd);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.05rem 1.1rem;
+    }
+    .cf-team-card.is-next { border-color: var(--gold); box-shadow: inset 0 3px 0 var(--gold); }
+    .cf-team-card h3 { font-size: 1.08rem; font-weight: var(--heading-weight); color: var(--navy-deep); margin: 0 0 0.4rem; }
+    .cf-team-card ul { list-style: none; margin: 0; padding: 0; }
+    .cf-team-card li { font-size: 0.9rem; line-height: 1.6; color: var(--tx); }
+    .cf-next-badge {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--gold-text); background: var(--gold-lt);
+      border-radius: 999px; padding: 0.1rem 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ---- Coffee Fellowship with the Saints ---- */
+    .cf-saints {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .cf-saints-text p { font-size: 1rem; line-height: 1.75; color: var(--tx); margin: 0 0 1rem; }
+    .cf-saints-text p:last-child { margin-bottom: 0; }
+    .cf-saints-card {
+      background: #fff;
+      border: 1px solid var(--brd);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+    }
+    .cf-saints-card h3 { font-size: 1.35rem; font-weight: var(--heading-weight); color: var(--navy-deep); margin: 0.3rem 0 0.25rem; }
+    .cf-saints-date { font-size: 0.95rem; font-weight: 700; color: var(--gold-text); margin: 0; }
+    .cf-saints-names { font-size: 0.95rem; color: var(--tx); margin: 0.4rem 0 0; }
+
+    @media (max-width: 960px) {
+      .cf-teams { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .cf-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+      .cf-intro .cf-photo { order: -1; }
+      .cf-saints { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .cf-wrap { padding: 0 1.25rem; }
+      .cf-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cf-sunday { flex-wrap: wrap; padding: 0.85rem 1rem; gap: 0.5rem 0.9rem; }
+      .cf-sunday .text-link { margin-left: calc(52px + 0.9rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  {% include nav.html %}
+
+  <!-- HERO -->
+  <!-- TODO: upload images/ministries/coffee-1.jpg (a past coffee hour); until then the hero is plain navy -->
+  <section id="main-content" class="mp-hero" style="background-image: url('../images/ministries/coffee-1.jpg');">
+    <div class="mp-hero-overlay"></div>
+    <div class="mp-hero-inner">
+      <h1 class="mp-hero-title">Gather, share, and grow closer.</h1>
+      <p class="mp-hero-body">Coffee Fellowship after Divine Liturgy is where our parish family catches up, welcomes newcomers, and celebrates life's milestones together.</p>
+      <div class="cf-hero-actions cs-hero-cta">
+        <a class="btn btn-gold-lg" data-mailto="Hosting Coffee Fellowship" href="mailto:fellowship@ssppglenview.org?subject=Hosting%20Coffee%20Fellowship">Host a Sunday</a>
+        <a class="btn btn-outline-white" data-mailto="Joining a Coffee Fellowship support team" href="mailto:fellowship@ssppglenview.org?subject=Joining%20a%20Coffee%20Fellowship%20support%20team">Join a support team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO (description from js/ministries-data.js) -->
+  <div class="section">
+    <div class="cf-wrap cf-intro">
+      <div class="cf-intro-text">
+        <p id="cfDescription"></p>
+      </div>
+      <!-- TODO: upload images/ministries/coffee-2.jpg (a past coffee hour) and update the alt text -->
+      <figure class="cf-photo">
+        <span class="cf-photo-placeholder" aria-hidden="true">Photo coming soon</span>
+        <img src="../images/ministries/coffee-2.jpg" alt="Parishioners gathered for Coffee Fellowship after Divine Liturgy" loading="lazy" onerror="this.remove()">
+      </figure>
+    </div>
+  </div>
+
+  <!-- UPCOMING SUNDAYS (built from the hosting calendar; see js/coffee-fellowship-data.js) -->
+  <div class="section section--alt" id="schedule">
+    <div class="cf-wrap">
+      <h2 class="section-title">Upcoming Sundays</h2>
+      <p class="cf-muted">See who's hosting, and find an open Sunday to host.</p>
+      <ul class="cf-sundays" id="cfSundays" aria-live="polite"></ul>
+      <p class="cf-note" id="cfScheduleNote" hidden>Our hosting schedule will appear here soon. <a class="text-link" data-mailto="Hosting Coffee Fellowship" href="mailto:fellowship@ssppglenview.org?subject=Hosting%20Coffee%20Fellowship">Email Carolyn to check a date</a></p>
+    </div>
+  </div>
+
+  <!-- SUPPORT TEAMS (from COFFEE_TEAMS in js/coffee-fellowship-data.js) -->
+  <div class="section" id="teams">
+    <div class="cf-wrap">
+      <h2 class="section-title">Support teams</h2>
+      <p class="cs-intro">Five support teams help each Sunday's host set up, serve, and clean up. Teams take turns in order, so each one serves about once every five weeks.</p>
+      <div class="cf-teams" id="cfTeams"></div>
+      <div class="cf-schedule-cta">
+        <a class="btn btn-gold" data-mailto="Joining a Coffee Fellowship support team" href="mailto:fellowship@ssppglenview.org?subject=Joining%20a%20Coffee%20Fellowship%20support%20team">
+          <i class="ti ti-mail" aria-hidden="true"></i> Join a support team
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COFFEE FELLOWSHIP WITH THE SAINTS (next date from SAINTS_EVENTS) -->
+  <section class="mp-acc-section" id="saints">
+    <div class="cf-wrap cf-saints">
+      <div class="cf-saints-text">
+        <span class="cs-label">Four times a year</span>
+        <h2 class="section-title">Coffee Fellowship with the Saints</h2>
+        <p>Each season, we set aside one Sunday's coffee hour to celebrate everyone whose name day falls in those three months. If your patron saint is among them, come be honored by your parish family.</p>
+      </div>
+      <div class="cf-saints-card" id="cfSaints"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <div class="mp-feature-card">
+      <div class="mp-feature-icon"><i class="ti ti-coffee" aria-hidden="true"></i></div>
+      <div class="mp-feature-text">
+        <h3>Questions about Coffee Fellowship?</h3>
+        <p>Contact Carolyn Kolbaba, who coordinates our hosts and support teams.</p>
+      </div>
+      <a class="btn btn-gold" data-mailto="Coffee Fellowship" href="mailto:fellowship@ssppglenview.org?subject=Coffee%20Fellowship">Email Carolyn</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  {% include footer.html %}
+
+  <script src="../js/main.js"></script>
+  <script src="../js/ministries-data.js"></script>
+  <script src="../js/calendar-config.js"></script>
+  <script src="../js/ministry-events.js"></script>
+  <script src="../js/coffee-fellowship-data.js"></script>
+  <script>
+    (function () {
+      const WEEKS = 12;
+      const esc = (str) => {
+        const d = document.createElement('div');
+        d.textContent = str || '';
+        return d.innerHTML;
+      };
+      const mailto = (subject) => 'mailto:' + CAROLYN_EMAIL + '?subject=' + encodeURIComponent(subject);
+      const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const longDate = (d) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+      // Every email button uses Carolyn's address from js/ministries-data.js
+      document.querySelectorAll('[data-mailto]').forEach((a) => { a.href = mailto(a.dataset.mailto); });
+
+      // Intro: the Coffee Fellowship description from js/ministries-data.js
+      if (typeof MINISTRY_CATEGORIES !== 'undefined') {
+        for (const cat of MINISTRY_CATEGORIES) {
+          const m = cat.ministries.find((x) => x.name === 'Coffee Fellowship');
+          if (m) { document.getElementById('cfDescription').textContent = m.description; break; }
+        }
+      }
+
+      // "Maria Kallas" -> "Maria K."; already-short names ("Maria K.", "Philoptochos") stay as they are.
+      function shortName(name) {
+        const words = name.trim().split(/\s+/);
+        if (words.length < 2) return name.trim();
+        const last = words[words.length - 1];
+        if (/^[A-Z]\.?$/i.test(last)) return words.join(' ');
+        return words.slice(0, -1).concat(last.charAt(0).toUpperCase() + '.').join(' ');
+      }
+      // First line of the event description, without any HTML Google adds
+      function firstLine(desc) {
+        if (!desc) return '';
+        const text = desc.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div)>/gi, '\n').replace(/<[^>]+>/g, '');
+        const d = document.createElement('textarea'); d.innerHTML = text;
+        return (d.value.split('\n').map((s) => s.trim()).find(Boolean)) || '';
+      }
+
+      // The next 12 Sundays (today counts if it's Sunday)
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const first = new Date(today); first.setDate(today.getDate() + ((7 - today.getDay()) % 7));
+      const sundays = Array.from({ length: WEEKS }, (_, i) => { const d = new Date(first); d.setDate(first.getDate() + i * 7); return d; });
+
+      const cal = (typeof CALENDARS !== 'undefined') ? CALENDARS.find((c) => c.tags && c.tags.includes('coffee_hosts')) : null;
+      const calendarReady = cal && cal.id && !/^TBD/i.test(cal.id) && typeof buildEventsUrl === 'function';
+      const rotationStart = /^\d{4}-\d{2}-\d{2}$/.test(ROTATION_START) ? new Date(ROTATION_START + 'T00:00:00') : null;
+
+      // Load hosting events: from the rotation start (to count past "No coffee hour"
+      // Sundays) or today, through the last Sunday shown.
+      async function loadEvents() {
+        if (!calendarReady) return null;
+        const timeMin = rotationStart && rotationStart < today ? rotationStart : today;
+        const timeMax = new Date(sundays[sundays.length - 1]); timeMax.setDate(timeMax.getDate() + 1);
+        const res = await fetch(buildEventsUrl(cal.id, timeMin, timeMax));
+        if (!res.ok) throw new Error('Calendar request failed: ' + res.status);
+        const data = await res.json();
+        const bySunday = {};
+        (data.items || []).forEach((raw) => {
+          const allDay = !(raw.start && raw.start.dateTime);
+          const start = parseGoogleDate(raw.start && (raw.start.dateTime || raw.start.date), allDay);
+          if (!start || start.getDay() !== 0) return;   // Sundays only
+          const title = (raw.summary || '').trim();
+          if (!title) return;
+          const key = iso(start);
+          if (/^no coffee hour/i.test(title)) bySunday[key] = { none: true, note: firstLine(raw.description) };
+          else if (!bySunday[key]) bySunday[key] = { host: shortName(title), occasion: firstLine(raw.description) };
+        });
+        return bySunday;
+      }
+
+      // Which support team serves a given Sunday (null until ROTATION_START is set)
+      function teamFor(date, bySunday) {
+        if (!rotationStart || date < rotationStart || !COFFEE_TEAMS.length) return null;
+        let count = 0;
+        for (let d = new Date(rotationStart); d < date; d.setDate(d.getDate() + 7)) {
+          if (!(bySunday && bySunday[iso(d)] && bySunday[iso(d)].none)) count++;
+        }
+        return COFFEE_TEAMS[count % COFFEE_TEAMS.length];
+      }
+
+      function dateBlock(d) {
+        return `<span class="cf-date" aria-hidden="true"><span class="cf-date-month">${d.toLocaleDateString('en-US', { month: 'short' })}</span><span class="cf-date-day">${d.getDate()}</span></span>`;
+      }
+
+      function renderSchedule(bySunday) {
+        const list = document.getElementById('cfSundays');
+        list.innerHTML = sundays.map((d) => {
+          const label = `<span class="sr-only">${esc(longDate(d))}: </span>`;
+          if (!bySunday) {
+            return `<li class="cf-sunday">${dateBlock(d)}<div class="cf-sunday-main"><p class="cf-day">${esc(longDate(d))}</p></div></li>`;
+          }
+          const e = bySunday[iso(d)];
+          const team = teamFor(d, bySunday);
+          const teamLine = team && !(e && e.none) ? `<p class="cf-team">Support: ${esc(team.name)}</p>` : '';
+          if (e && e.none) {
+            return `<li class="cf-sunday is-none">${dateBlock(d)}<div class="cf-sunday-main"><p class="cf-none">${label}No coffee hour</p>${e.note ? `<p class="cf-occasion">${esc(e.note)}</p>` : ''}</div></li>`;
+          }
+          if (e) {
+            return `<li class="cf-sunday">${dateBlock(d)}<div class="cf-sunday-main"><p class="cf-host">${label}Hosted by ${esc(e.host)}</p>${e.occasion ? `<p class="cf-occasion">${esc(e.occasion)}</p>` : ''}${teamLine}</div></li>`;
+          }
+          return `<li class="cf-sunday">${dateBlock(d)}<div class="cf-sunday-main"><p class="cf-open">${label}Available</p>${teamLine}</div>
+            <a class="text-link" href="${mailto('Hosting Coffee Fellowship on ' + longDate(d))}">Host this Sunday</a></li>`;
+        }).join('');
+        document.getElementById('cfScheduleNote').hidden = !!bySunday;
+      }
+
+      function renderTeams(bySunday) {
+        const nextCoffee = sundays.find((d) => !(bySunday && bySunday[iso(d)] && bySunday[iso(d)].none));
+        const next = nextCoffee ? teamFor(nextCoffee, bySunday) : null;
+        document.getElementById('cfTeams').innerHTML = COFFEE_TEAMS.map((t) => {
+          const members = t.members.map((n) => n === 'TBD'
+            ? '<li><span class="cf-tbd">TBD</span><!-- TBD: team members (first name + last initial) --></li>'
+            : `<li>${esc(shortName(n))}</li>`).join('');
+          return `<article class="cf-team-card${t === next ? ' is-next' : ''}">
+            ${t === next ? '<span class="cf-next-badge">Serving next</span>' : ''}
+            <h3>${esc(t.name)}</h3><ul>${members}</ul></article>`;
+        }).join('');
+      }
+
+      function renderSaints() {
+        const card = document.getElementById('cfSaints');
+        const upcoming = SAINTS_EVENTS
+          .map((e) => Object.assign({}, e, { d: new Date(e.date + 'T00:00:00') }))
+          .filter((e) => !isNaN(e.d) && e.d >= today)
+          .sort((a, b) => a.d - b.d)[0];
+        card.innerHTML = upcoming
+          ? `<span class="cs-label">Next celebration · ${esc(upcoming.season)}</span>
+             <h3>Coffee Fellowship with the Saints</h3>
+             <p class="cf-saints-date">${esc(longDate(upcoming.d))}</p>
+             <p class="cf-saints-names">${esc(upcoming.names)}</p>`
+          : `<span class="cs-label">Next celebration</span>
+             <h3>Coming soon</h3>
+             <p class="cf-saints-names">The next date will be posted here. <!-- TBD: add dates to SAINTS_EVENTS in js/coffee-fellowship-data.js --></p>`;
+      }
+
+      renderSaints();
+      renderSchedule(null);
+      renderTeams(null);
+      document.getElementById('cfScheduleNote').hidden = false;
+      loadEvents()
+        .then((bySunday) => { if (bySunday) { renderSchedule(bySunday); renderTeams(bySunday); } })
+        .catch((err) => console.warn('Coffee Fellowship schedule failed to load:', err));
+    })();
+  </script>
+</body>
+</html>

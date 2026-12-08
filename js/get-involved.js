@@ -356,14 +356,6 @@ const photoImgEl = document.getElementById('ministryModalPhotoImg');
   //   calLinkEl.style.display = 'none';
   // }
 
-  // Ministries with an open sign-up (e.g. Coffee Fellowship hosting)
-  // get a button that hands off to that sign-up's own modal.
-  const signupEl = document.getElementById('ministryModalSignup');
-  if (signupEl) {
-    const canSignUp = ministry.signup === 'coffee-host' && typeof window.openCoffeeHostModal === 'function';
-    signupEl.style.display = canSignUp ? 'inline-flex' : 'none';
-  }
-
   const contactEl = document.getElementById('ministryModalContact');
   if (ministry.contact) {
     document.getElementById('ministryModalContactName').textContent = ministry.contact.name;
@@ -392,13 +384,6 @@ function initMinistryModal() {
 
   closeBtn.addEventListener('click', closeMinistryModal);
 
-  const signupBtn = document.getElementById('ministryModalSignup');
-  if (signupBtn) {
-    signupBtn.addEventListener('click', () => {
-      closeMinistryModal();
-      window.openCoffeeHostModal();
-    });
-  }
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeMinistryModal();
   });

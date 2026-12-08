@@ -447,7 +447,7 @@ const MINISTRY_CATEGORIES = [
         name: 'Coffee Fellowship',
         summary: 'Coffee Fellowship is a cherished time after Divine Liturgy to connect and strengthen our community through coffee and company.',
         description: 'Coffee Fellowship helps to build a community of friends and family and provides opportunities to connect with your church family – the same people who can love and support you throughout your spiritual journey. This important ministry also is a wonderful way to commemorate an anniversary, birthday, family milestone, or memorial. It’s a minimal time commitment that goes a long way in expressing appreciation and gratitude.',
-        signup: 'coffee-host', // shows a "Sign Up to Host" button in the modal
+        detailPageUrl: 'ministries/coffee-fellowship.html',
         // image: 'images/ministries/dynamis.jpg',
         calendarCategory: 'adult_activities',
         calendarTag: 'fellowship',

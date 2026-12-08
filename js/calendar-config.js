@@ -6,6 +6,9 @@
 // `category` drives the main calendar page's filter chips and colors.
 // `tags` is for other pages (e.g. a Support Groups page) that want to
 // pull a narrower slice of calendars regardless of their `category`.
+// `hidden: true` keeps a calendar off calendar.html and out of the
+// homepage and ministry "upcoming events" feeds; only the page that asks
+// for it by tag reads it (e.g. the Coffee Fellowship hosting schedule).
 // ============================================
 
 const GOOGLE_API_KEY = 'AIzaSyCNAL3x2J53-OgUuCqQLNRh1nh33xqDrEw';
@@ -52,6 +55,8 @@ const CALENDARS = [
 
   // Ministries
   { id: 'c_962b9u9452vmm537i8l6aisk1k@group.calendar.google.com', category: 'adult_activities', featured: false, tags: ['dynamis', 'occ', 'fellowship'] },
+  // TBD: Coffee Fellowship hosting calendar ID
+  { id: 'TBD', category: 'adult_activities', featured: false, tags: ['coffee_hosts'], hidden: true },
   { id: 'c_g2lupm9c0g12huf56har6ilvjc@group.calendar.google.com', category: 'ministries', featured: false, tags: ['parish_council'] },
   { id: 'c_ufkvhgf9rm44887ikj35qehohc@group.calendar.google.com', category: 'ministries', featured: false, tags: ['stewardship'] },
   { id: 'c_mliorq9384otdplop55be7nsfs@group.calendar.google.com', category: 'ministries', featured: false, tags: ['welcome_committee'] },
