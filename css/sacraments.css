@@ -85,51 +85,48 @@
   background: var(--offwhite);
 }
 
-/* Two columns per sacrament: name + photo on the left,
-   description and details on the right. */
-.sc-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 3.5rem;
-  align-items: start;
+/* Each sacrament: compact header (small photo + Greek name and title),
+   then the intro, details and arrange row at full width below. */
+.sc-head {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }
 
-/* Greek name: large decorative element in gold */
-.sc-greek {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-
-  color: var(--gold-deep);
-  margin: 0 0 0.35rem;
-}
-
-.sc-section-title {
-  font-size: 1.61rem;
-  margin: 0 0 1.25rem;
-}
-
-.sc-side {
-  display: block;
+.sc-head-photo {
+  width: 160px;
+  height: 120px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
 }
 
 .sc-photo {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-md);
+  display: block;
 }
 
-/* Alternate the photo side on the alt-background sections */
-.sc-grid--reverse {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+.sc-head-text {
+  flex: 1;
 }
 
-.sc-grid--reverse .sc-side {
-  order: 2;
+.sc-greek {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--gold-deep);
+  margin: 0 0 0.25rem;
 }
 
-.sc-grid--reverse .sc-main {
-  order: 1;
+.sc-section-title {
+  font-size: 1.61rem;
+  margin: 0;
+}
+
+.sc-main {
+  max-width: none;
 }
 
 .sc-intro {
@@ -207,21 +204,17 @@
   font-size: 0.85rem;
 }
 
-@media (max-width: 860px) {
-  .sc-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+@media (max-width: 560px) {
+  .sc-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
-  .sc-photo {
+  .sc-head-photo {
+    width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
   }
-  .sc-grid--reverse .sc-side,
-  .sc-grid--reverse .sc-main {
-    order: initial;
-  }
-}
-
-@media (max-width: 560px) {
   .sc-details {
     grid-template-columns: minmax(0, 1fr);
   }
