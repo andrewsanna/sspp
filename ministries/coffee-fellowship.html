@@ -85,6 +85,7 @@
     .cf-sunday-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
     .cf-date { font-size: 0.85rem; font-weight: 700; color: var(--navy); white-space: nowrap; }
     .cf-host { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.05rem; color: var(--navy-deep); }
+    .cf-host--long { font-family: var(--font-body); font-weight: 600; font-size: 0.92rem; line-height: 1.4; }
     .cf-occasion { display: block; font-size: 0.8rem; font-style: italic; color: var(--mt); margin-top: 0.1rem; }
     /* Status and team pills */
     .cf-pill {
@@ -289,48 +290,44 @@
         }
       }
 
-      // "Maria Kallas" -> "Maria K."; already-short names ("Maria K.", "Philoptochos")
-      // and family names ("The Papadopoulos Family") stay as they are.
-      function shortName(name) {
-        const words = name.trim().split(/\s+/);
-        if (words.length < 2 || /^famil(y|ies)$/i.test(words[words.length - 1])) return name.trim();
-        const last = words[words.length - 1];
-        if (/^[A-Z]\.?$/i.test(last)) return words.join(' ');
-        return words.slice(0, -1).concat(last.charAt(0).toUpperCase() + '.').join(' ');
-      }
-      // Lines of the event description, without any HTML Google adds
-      function descLines(desc) {
-        if (!desc) return [];
-        const text = desc.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<[^>]+>/g, '');
+      function descText(desc) {
+        if (!desc) return '';
+        const text = desc.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|b|strong)>/gi, '\n').replace(/<[^>]+>/g, '');
         const d = document.createElement('textarea'); d.innerHTML = text;
-        return d.value.split('\n').map((s) => s.trim()).filter(Boolean);
+        return d.value.replace(/[\u2018\u2019]/g, "'");
       }
+      const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+      const clean = (t) => t.replace(/\s+/g, ' ').replace(/^[\s,;:\-–—]+|[\s.,;:!\-–—]+$/g, '');
 
-      // From an event, pull only the host's name and what they're celebrating
-      // (never emails, phone numbers, links, or other notes).
-      const CONTACT = /@|https?:\/\/|www\.|\d{3}[\s.)-]*\d{3}[\s.-]*\d{4}/i;
-      const NAME_LABEL = /^(?:hosted by|hosts?|name|family|sponsored by)\s*[:\-–—]?\s*(.+)$/i;
-      const OCCASION_LABEL = /^(?:occasion|reason)\s*[:\-–—]\s*(.+)$/i;
-      const CELEBRATING = /^(?:celebrat\w*|in hono\w* of|in memory of)\b\s*[:\-–—]?\s*(.*)$/i;
-      const OCCASION_WORDS = /anniversary|birthday|name ?day|baptism|graduat|wedding|memorial|retirement|in hono\w* of|in memory of|celebrat/i;
-      const GENERIC_TITLE = /coffee|fellowship|hour|^host(ing)?$/i;
+      // From an event, pull only who is hosting and what they're celebrating;
+      // contacts, notes to Carolyn and anything after "...." are left out.
+      //   "…being hosted by the X family in memory of Y" -> "Hosted by the X family in memory of Y"
+      //   "Church School to host"                          -> "Church School"
+      //   "Maria and John Livaditis to host in honor of family" -> "Maria and John Livaditis" + "In honor of family"
+      //   "The SSPP Welcome Committee invites you … honoring saints …" -> "SSPP Welcome Committee" + "Honoring saints …"
+      const GENERIC = /^(?:coffee|fellowship|coffee (?:hour|fellowship)|hosting?)$/i;
+      const OCCASION = /\b(?:in hono\w* of|in memory of|celebrat\w*|honou?ring)\b.*/i;
+      const HOST_VERB = /^(.+?)\s+(?:(?:is|are|will|wishing to|would like to|wants? to)\s+)?(?:to\s+)?host(?:s|ing)?\b(.*)$/i;
       function readHost(raw) {
-        let name = '', occasion = '';
-        for (const line of descLines(raw.description)) {
-          if (CONTACT.test(line)) continue;
-          let m;
-          if (!occasion && (m = line.match(OCCASION_LABEL))) { occasion = m[1].trim(); continue; }
-          if (!occasion && (m = line.match(CELEBRATING))) {
-            occasion = /^celebrat/i.test(line) ? ('Celebrating ' + m[1]).trim().replace(/\s+/g, ' ') : line;
-            continue;
-          }
-          if (!name && (m = line.match(NAME_LABEL))) { name = m[1].trim(); continue; }
-          if (!occasion && OCCASION_WORDS.test(line)) { occasion = line; continue; }
-          if (!name && !/:/.test(line)) name = line;   // first plain line; skip other "Label: …" notes
+        const sentences = descText(raw.description)
+          .split(/\n+|(?<=[a-z0-9)][.!?])\s+(?=[A-Z])|\.{2,}/)
+          .map((t) => clean(t.replace(/^(?:tentative|note|update)\s*:\s*/i, '')))
+          .filter((t) => t && !GENERIC.test(t));
+        const occasionIn = (t) => { const m = (t || '').match(OCCASION); return m ? cap(clean(m[0])) : ''; };
+        for (const t of sentences) {
+          const m = t.match(/\bhosted by\s+(.+)$/i);
+          if (m) return { name: 'Hosted by ' + clean(m[1].replace(/\band also\b/gi, 'and')), occasion: '' };
         }
-        const title = (raw.summary || '').trim();
-        if (!name && title && !GENERIC_TITLE.test(title)) name = title;
-        return { name: name ? shortName(name) : '', occasion };
+        for (const t of sentences) {
+          const m = t.match(HOST_VERB);
+          if (m && !/^(?:they|we|he|she|please)\b/i.test(m[1])) return { name: clean(m[1]), occasion: occasionIn(m[2]) };
+        }
+        for (const t of sentences) {
+          const m = t.match(/^(?:the\s+)?(.+?)\s+invites? you\b/i);
+          if (m) return { name: clean(m[1]), occasion: sentences.map(occasionIn).find(Boolean) || '' };
+        }
+        const title = clean(raw.summary || '');
+        return { name: title && !GENERIC.test(title) ? title : '', occasion: '' };
       }
 
       // The next 12 Sundays (today counts if it's Sunday)
@@ -362,7 +359,7 @@
           if (bySunday[key]) return;
           // An event with no name we can read still books the Sunday
           const host = readHost(raw);
-          bySunday[key] = { host: host.name || 'Reserved', occasion: host.occasion };
+          bySunday[key] = { host: host.name || 'Hosted', occasion: host.occasion };
         });
         return bySunday;
       }
@@ -381,7 +378,7 @@
 
       // Team pill; hovering or focusing it shows the members
       function teamPill(team) {
-        const named = team.members.filter((n) => n && n !== 'TBD').map(shortName);
+        const named = team.members.filter((n) => n && n !== 'TBD');
         const members = named.length ? named.join(', ') : 'Members to be announced';
         return `<span class="cf-pill cf-pill--team" tabindex="0" title="${esc(members)}" data-members="${esc(members)}">${esc(team.name)}</span>`;
       }
@@ -398,7 +395,7 @@
           if (e && e.none) return card('<span class="cf-pill cf-pill--none">No coffee hour</span>', null, 'is-none');
           const team = teamFor(d, bySunday);
           if (e) {
-            return card(`<span class="cf-host">${esc(e.host)}</span>${e.occasion ? `<span class="cf-occasion">${esc(e.occasion)}</span>` : ''}`, team);
+            return card(`<span class="cf-host${e.host.length > 40 ? ' cf-host--long' : ''}">${esc(e.host)}</span>${e.occasion ? `<span class="cf-occasion">${esc(e.occasion)}</span>` : ''}`, team);
           }
           return card(`<a class="cf-pill cf-pill--open" href="${mailto('Hosting Coffee Fellowship on ' + longDate(d))}">Available · Host this Sunday</a>`, team);
         }).join('');
@@ -410,8 +407,8 @@
         const next = nextCoffee ? teamFor(nextCoffee, bySunday) : null;
         document.getElementById('cfTeams').innerHTML = COFFEE_TEAMS.map((t) => {
           const members = t.members.map((n) => n === 'TBD'
-            ? '<li><span class="cf-tbd">TBD</span><!-- TBD: team members (first name + last initial) --></li>'
-            : `<li>${esc(shortName(n))}</li>`).join('');
+            ? '<li><span class="cf-tbd">TBD</span><!-- TBD: team members (first and last name) --></li>'
+            : `<li>${esc(n)}</li>`).join('');
           return `<article class="cf-team-card${t === next ? ' is-next' : ''}">
             ${t === next ? '<span class="cf-next-badge">Serving next</span>' : ''}
             <h3>${esc(t.name)}</h3><ul>${members}</ul></article>`;
