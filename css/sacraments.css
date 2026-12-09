@@ -85,48 +85,36 @@
   background: var(--offwhite);
 }
 
-/* Each sacrament: compact header (small photo + Greek name and title),
-   then the intro, details and arrange row at full width below. */
-.sc-head {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.sc-head-photo {
-  width: 160px;
-  height: 120px;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-}
-
-.sc-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.sc-head-text {
-  flex: 1;
+/* Each sacrament: photo on the left, Greek name + title + intro on the
+   right; the details list and arrange row run full width below. */
+.sc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3.5rem;
+  align-items: start;
 }
 
 .sc-greek {
   font-family: var(--font-body);
   font-size: 0.85rem;
   color: var(--gold-deep);
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.35rem;
 }
 
 .sc-section-title {
   font-size: 1.61rem;
-  margin: 0;
+  margin: 0 0 1.25rem;
 }
 
-.sc-main {
-  max-width: none;
+.sc-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.sc-below {
+  margin-top: 2.5rem;
 }
 
 .sc-intro {
@@ -204,17 +192,20 @@
   font-size: 0.85rem;
 }
 
-@media (max-width: 560px) {
-  .sc-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+@media (max-width: 860px) {
+  .sc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
   }
-  .sc-head-photo {
-    width: 100%;
-    height: auto;
+  .sc-photo {
     aspect-ratio: 16 / 9;
   }
+  .sc-below {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width: 560px) {
   .sc-details {
     grid-template-columns: minmax(0, 1fr);
   }
