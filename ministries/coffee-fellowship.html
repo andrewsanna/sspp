@@ -85,7 +85,6 @@
     .cf-sunday-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
     .cf-date { font-size: 0.85rem; font-weight: 700; color: var(--navy); white-space: nowrap; }
     .cf-host { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.05rem; color: var(--navy-deep); }
-    .cf-host--long { font-family: var(--font-body); font-weight: 600; font-size: 0.92rem; line-height: 1.4; }
     .cf-occasion { display: block; font-size: 0.8rem; font-style: italic; color: var(--mt); margin-top: 0.1rem; }
     /* Status and team pills */
     .cf-pill {
@@ -301,13 +300,31 @@
 
       // From an event, pull only who is hosting and what they're celebrating;
       // contacts, notes to Carolyn and anything after "...." are left out.
-      //   "…being hosted by the X family in memory of Y" -> "Hosted by the X family in memory of Y"
+      //   "…being hosted by the X family in memory of Y" -> "X family" + "In memory of Y"
       //   "Church School to host"                          -> "Church School"
       //   "Maria and John Livaditis to host in honor of family" -> "Maria and John Livaditis" + "In honor of family"
       //   "The SSPP Welcome Committee invites you … honoring saints …" -> "SSPP Welcome Committee" + "Honoring saints …"
       const GENERIC = /^(?:coffee|fellowship|coffee (?:hour|fellowship)|hosting?)$/i;
       const OCCASION = /\b(?:in hono\w* of|in memory of|celebrat\w*|honou?ring)\b.*/i;
       const HOST_VERB = /^(.+?)\s+(?:(?:is|are|will|wishing to|would like to|wants? to)\s+)?(?:to\s+)?host(?:s|ing)?\b(.*)$/i;
+      // "the Guletsky family in memory of Alexander and also the Andreou family in memory of John Andreou"
+      //   -> "Guletsky & Andreou families" + "In memory of Alexander Guletsky & John Andreou"
+      function hostedBy(text) {
+        const parts = text.split(/\s+and(?:\s+also)?\s+(?=the\s|\S+\s+family\b)/i);
+        const fams = parts.map((t) => t.match(/^(?:the\s+)?(.+?)\s+family\b(?:\s+(in hono\w* of|in memory of|celebrating)\s+(.+))?$/i));
+        if (fams.every(Boolean)) {
+          const name = fams.map((f) => f[1]).join(' & ') + (fams.length > 1 ? ' families' : ' family');
+          const occ = fams.filter((f) => f[2]).map((f) => ({ kind: f[2].toLowerCase(), who: /\s/.test(f[3].trim()) ? f[3].trim() : f[3].trim() + ' ' + f[1] }));
+          const sameKind = occ.length && occ.every((o) => o.kind === occ[0].kind);
+          const occasion = !occ.length ? '' : sameKind
+            ? cap(occ[0].kind) + ' ' + occ.map((o) => o.who).join(' & ')
+            : occ.map((o) => cap(o.kind) + ' ' + o.who).join('; ');
+          return { name, occasion };
+        }
+        const m = text.match(OCCASION);
+        return m ? { name: clean(text.slice(0, m.index).replace(/^the\s+/i, '')), occasion: cap(clean(m[0])) }
+                 : { name: clean(text.replace(/^the\s+/i, '')), occasion: '' };
+      }
       function readHost(raw) {
         const sentences = descText(raw.description)
           .split(/\n+|(?<=[a-z0-9)][.!?])\s+(?=[A-Z])|\.{2,}/)
@@ -316,7 +333,7 @@
         const occasionIn = (t) => { const m = (t || '').match(OCCASION); return m ? cap(clean(m[0])) : ''; };
         for (const t of sentences) {
           const m = t.match(/\bhosted by\s+(.+)$/i);
-          if (m) return { name: 'Hosted by ' + clean(m[1].replace(/\band also\b/gi, 'and')), occasion: '' };
+          if (m) return hostedBy(clean(m[1]));
         }
         for (const t of sentences) {
           const m = t.match(HOST_VERB);
@@ -395,7 +412,7 @@
           if (e && e.none) return card('<span class="cf-pill cf-pill--none">No coffee hour</span>', null, 'is-none');
           const team = teamFor(d, bySunday);
           if (e) {
-            return card(`<span class="cf-host${e.host.length > 40 ? ' cf-host--long' : ''}">${esc(e.host)}</span>${e.occasion ? `<span class="cf-occasion">${esc(e.occasion)}</span>` : ''}`, team);
+            return card(`<span class="cf-host">${esc(e.host)}</span>${e.occasion ? `<span class="cf-occasion">${esc(e.occasion)}</span>` : ''}`, team);
           }
           return card(`<a class="cf-pill cf-pill--open" href="${mailto('Hosting Coffee Fellowship on ' + longDate(d))}">Available · Host this Sunday</a>`, team);
         }).join('');
