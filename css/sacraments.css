@@ -91,7 +91,7 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 3.5rem;
-  align-items: start;
+  align-items: center;
 }
 
 .sc-greek {
