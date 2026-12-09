@@ -5,25 +5,23 @@
 // (see js/calendar-config.js, tag 'coffee_hosts'). The page shows only the
 // date, the host's name, and what they're celebrating; nothing else in the
 // event (emails, phone numbers, links, notes) is shown. How Carolyn fills it in:
-//   - Hosted Sunday: an event on that Sunday with the host in the event
-//     DESCRIPTION, e.g. "Host: Maria Kallas" (or "Hosted by …", "Name: …",
-//     or just the name on the first line). If the description has no name,
-//     the event title is used instead (unless it's generic, like "Coffee Hour").
-//   - Celebration (optional): a line in the description such as
-//     "In honor of our 50th anniversary", "In memory of …", "Celebrating …",
-//     or "Occasion: …"; a line mentioning an anniversary, birthday, name day,
-//     etc. also counts.
+//   - Hosted Sunday: an event on that Sunday whose DESCRIPTION says who is
+//     hosting, written the usual way, e.g. "Church School to host",
+//     "Maria and John Livaditis to host in honor of family", or "Today's
+//     fellowship is being hosted by the Guletsky family in memory of …".
+//     The page shows only the host ("Church School", "Maria and John
+//     Livaditis") or the "Hosted by …" phrase; welcome lines, contacts,
+//     emails, phone numbers and anything after "...." stay private.
+//   - Celebration (optional): "in honor of …", "in memory of …",
+//     "celebrating …" or "honoring …" in the same description.
 //   - No coffee hour that Sunday (e.g. Pascha, Greek Fest weekend): an event
 //     titled "No coffee hour" (any capitalization).
 //   - Any Sunday with no event shows as Available.
-// The page always shows names as first name + last initial ("Maria Kallas"
-// shows as "Maria K."), whatever is typed in the calendar; family names
-// ("The Papadopoulos Family") show as typed. An event with no readable
-// name shows as "Reserved".
+// Names show exactly as typed (first and last name).
 // ============================================
 
-// Support teams help each Sunday's host. Names are always written as
-// first name + last initial, e.g. 'Maria K.'.
+// Support teams help each Sunday's host. Write first and last names,
+// e.g. 'Maria Kallas'.
 const COFFEE_TEAMS = [
   { name: 'Team 1', members: ['TBD'] },
   { name: 'Team 2', members: ['TBD'] },
