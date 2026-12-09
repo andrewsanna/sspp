@@ -10,7 +10,7 @@
 //     "Maria and John Livaditis to host in honor of family", or "Today's
 //     fellowship is being hosted by the Guletsky family in memory of …".
 //     The page shows only the host ("Church School", "Maria and John
-//     Livaditis") or the "Hosted by …" phrase; welcome lines, contacts,
+//     Livaditis", "Guletsky & Andreou families"); welcome lines, contacts,
 //     emails, phone numbers and anything after "...." stay private.
 //   - Celebration (optional): "in honor of …", "in memory of …",
 //     "celebrating …" or "honoring …" in the same description.
