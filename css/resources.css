@@ -288,14 +288,36 @@
 
 /* ============================================
    Sacraments / Pastor's Corner / Book & Icon Store teasers
-   Three equal columns on desktop, each card stacked vertically (icon,
-   title, subtitle, text, button) with the button pinned to the bottom so
-   all three line up. At 860px and below they stack, keeping the shared
-   .ab-faith-card layout from about.css.
+   Each card: icon with the title beside it, then subtitle, text and the
+   button pinned to the bottom so all three line up. Three equal columns
+   on desktop; one column (full-width cards) at 860px and below.
    ============================================ */
-.ab-faith-card-text .rs-teaser-title {
+.rs-teaser .ab-faith-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: left;
+}
+
+.rs-teaser .ab-faith-card .btn {
+  margin-top: auto;
+}
+
+.rs-teaser-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rs-teaser-head .eyebrow {
+  margin-bottom: 0.25rem;
+}
+
+.rs-teaser-head .rs-teaser-title {
   font-size: 1.38rem;
-  margin-bottom: 0.35rem;
+  margin: 0;
 }
 
 .ab-faith-card-text .rs-teaser-sub {
@@ -314,23 +336,17 @@
   .rs-teaser .ab-faith-card {
     height: 100%;
   }
-
-  .rs-teaser .ab-faith-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding: 2rem;
-  }
-
-  .rs-teaser .ab-faith-card .btn {
-    margin-top: auto;
-  }
 }
 
 @media (max-width: 860px) {
   .rs-teaser + .rs-teaser {
     margin-top: var(--space-3);
+  }
+}
+
+@media (max-width: 760px) {
+  .rs-teaser .ab-faith-icon {
+    margin: 0;
   }
 }
 
