@@ -286,6 +286,51 @@
   }
 }
 
+/* ============================================
+   Sacraments / Pastor's Corner / Book & Icon Store teasers
+   Three columns on desktop, each card stacked vertically (icon, title,
+   text, button). The heading rows and the cards share rows across the
+   three columns (subgrid), so the cards start and end level and the
+   buttons line up. At 860px and below they stack, keeping the shared
+   .ab-faith-card layout from about.css.
+   ============================================ */
+@media (min-width: 861px) {
+  .rs-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-3);
+  }
+
+  .rs-teaser {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+
+  .rs-teaser > .eyebrow { grid-row: 1; }
+  .rs-teaser > .ab-section-title { grid-row: 2; }
+  .rs-teaser > .ab-faith-card { grid-row: 3; }
+
+  .rs-teaser .ab-faith-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 2rem;
+  }
+
+  .rs-teaser .ab-faith-card .btn {
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .rs-teaser + .rs-teaser {
+    margin-top: var(--space-5);
+  }
+}
+
 /* Realm QR (stacked above the signup form in the right column) */
 .rs-realm-qr {
   text-align: center;
