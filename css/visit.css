@@ -435,38 +435,6 @@
 }
 
 /* ============================================
-   Compact welcome quote 
-   ============================================ */
-.vh-quote {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 3rem 1.5rem;
-  text-align: center;
-  border-top: 1px solid var(--brd);
-  border-bottom: 1px solid var(--brd);
-}
-
-.vh-quote-text {
-  font-family: var(--font-heading);
-  font-weight: var(--heading-weight);
-  font-style: italic;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--navy-deep);
-  margin: 0 0 0.6rem;
-}
-
-.vh-quote-sig {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--mt);
-}
-
-.vh-quote-sig span {
-  color: var(--gold-text);
-}
-
-/* ============================================
    FAQ accordion
    ============================================ */
 .vh-faq-section {
