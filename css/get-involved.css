@@ -329,10 +329,10 @@
    ============================================ */
 .ministry-card {
   display: flex;
+  align-items: center;
   gap: 0.7rem;
-  /* Same size for every card: room for the title, a two-line summary, and
-     "View page →" (the tallest case) beside the photo square. */
-  min-height: 7.75rem;
+  /* Height comes from the 64px photo square; the title and two-line
+     summary fit beside it. */
   background: #fff;
   border: 1px solid var(--brd);
   border-radius: var(--radius-md);
@@ -355,13 +355,16 @@
   text-decoration: none;
 }
 
-/* "View page →" under the summary (part of the card link) */
+/* "View page →" / "Read more →" in the bottom-right corner (part of the card) */
 .ministry-card-cue {
+  align-self: flex-end;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 0.8rem;
-  margin-top: 0.4rem;
+  line-height: 1.2;
 }
-.ministry-card.is-linked:hover .ministry-card-cue { color: var(--gold-deep); }
-.ministry-card.is-linked:hover .ministry-card-cue::after { transform: translateX(3px); }
+.ministry-card:hover .ministry-card-cue { color: var(--gold-deep); }
+.ministry-card:hover .ministry-card-cue::after { transform: translateX(3px); }
 
 .ministry-card.is-inactive {
   opacity: 0.6;
@@ -395,6 +398,7 @@
 .ministry-card-title {
   font-size: 1rem;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--navy-deep);
   margin-bottom: 0.2rem;
   display: flex;
@@ -447,6 +451,14 @@
 @media (max-width: 700px) {
   .ministry-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: the cue shrinks to just its arrow so titles and summaries keep
+   the width they need and the card stays at photo height. */
+@media (max-width: 480px) {
+  .ministry-card-cue-label {
+    display: none;
   }
 }
 
