@@ -117,6 +117,15 @@
   margin-top: 2.5rem;
 }
 
+/* Every other sacrament puts the photo on the right */
+.sc-grid--reverse {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.sc-grid--reverse .sc-side {
+  order: 2;
+}
+
 .sc-intro {
   font-size: 1.125rem;
   line-height: 1.7;
@@ -202,6 +211,9 @@
   }
   .sc-below {
     margin-top: 1.75rem;
+  }
+  .sc-grid--reverse .sc-side {
+    order: initial;
   }
 }
 

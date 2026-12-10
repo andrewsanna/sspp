@@ -399,6 +399,22 @@
   line-height: 1.65;
 }
 
+.vh-faith-card-text .vh-faith-secondary {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  color: var(--mt);
+}
+
+.vh-faith-secondary a {
+  color: var(--gold-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vh-faith-secondary a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 640px) {
   .vh-faith-card {
     flex-direction: column;
