@@ -230,9 +230,9 @@ function renderMinistryCard(ministry, category) {
 
   const classes = `ministry-card ${ministry.inactive ? 'is-inactive' : ''} ${ministry.image ? '' : 'no-photo'}`;
   const attrs = `id="${slugify(ministry.name)}" data-ministry="${escapeHtml(ministry.name)}" data-cat="${category.id}"`;
-  // Ministries with their own page on this site link straight to it with a
-  // "View page →" cue; the rest open the detail pop-up with "Read more →".
-  // Either cue sits in the card's bottom-right corner.
+  // Ministries with their own page on this site link straight to it; the
+  // rest open the detail pop-up. Either way the whole card is the click
+  // target, and a "Learn more →" pill on the right is the visual cue.
   const linked = hasOwnPage(ministry);
   const inner = `
       ${photo}
@@ -240,7 +240,7 @@ function renderMinistryCard(ministry, category) {
         <div class="ministry-card-title">${escapeHtml(ministry.name)} ${inactiveBadge}</div>
         <div class="ministry-card-summary">${escapeHtml(ministry.summary)}</div>
       </div>
-      <span class="text-link ministry-card-cue"><span class="ministry-card-cue-label">${linked ? 'View page' : 'Read more'}</span></span>`;
+      <span class="ministry-card-cue">Learn more <span class="ministry-card-cue-arrow" aria-hidden="true">&rarr;</span></span>`;
 
   if (linked) {
     return `

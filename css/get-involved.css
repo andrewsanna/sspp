@@ -355,16 +355,47 @@
   text-decoration: none;
 }
 
-/* "View page →" / "Read more →" in the bottom-right corner (part of the card) */
+/* "Learn more →" pill, vertically centered on the card's right edge. It's
+   only a cue: the whole card is the link / pop-up button. */
 .ministry-card-cue {
-  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   flex-shrink: 0;
-  white-space: nowrap;
-  font-size: 0.8rem;
+  margin-left: 0.3rem;
+  background: var(--gold-lt);
+  border: 1.5px solid var(--gold);
+  color: var(--navy-deep);
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.2;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
 }
-.ministry-card:hover .ministry-card-cue { color: var(--gold-deep); }
-.ministry-card:hover .ministry-card-cue::after { transform: translateX(3px); }
+.ministry-card-cue-arrow {
+  transition: transform 0.15s ease;
+}
+.ministry-card:hover .ministry-card-cue,
+.ministry-card:focus-visible .ministry-card-cue {
+  background: var(--gold);
+}
+.ministry-card:hover .ministry-card-cue-arrow,
+.ministry-card:focus-visible .ministry-card-cue-arrow {
+  transform: translateX(2px);
+}
+
+/* Inactive (e.g. HOPE): a quiet gray pill that doesn't fill on hover */
+.ministry-card.is-inactive .ministry-card-cue,
+.ministry-card.is-inactive:hover .ministry-card-cue {
+  background: transparent;
+  border-color: var(--brd);
+  color: var(--mt);
+}
+.ministry-card.is-inactive:hover .ministry-card-cue-arrow {
+  transform: none;
+}
 
 .ministry-card.is-inactive {
   opacity: 0.6;
@@ -454,11 +485,18 @@
   }
 }
 
-/* Phones: the cue shrinks to just its arrow so titles and summaries keep
-   the width they need and the card stays at photo height. */
-@media (max-width: 480px) {
-  .ministry-card-cue-label {
-    display: none;
+/* Narrow cards (phones, and the two-column grid on tablets): not enough
+   room beside the text, so the pill drops to its own row at the bottom
+   right of the card. */
+@media (max-width: 560px), (min-width: 701px) and (max-width: 1023px) {
+  .ministry-card {
+    flex-wrap: wrap;
+  }
+  .ministry-card-text {
+    flex: 1 1 calc(100% - 64px - 0.7rem);
+  }
+  .ministry-card-cue {
+    margin-left: auto;
   }
 }
 
